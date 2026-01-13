@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bing Rewards Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  font-family: Arial;
+  background:#0b1220;
+  color:white;
+  text-align:center;
+  margin:0;
+}
+.app{
+  max-width:420px;
+  margin:auto;
+  padding:20px;
+}
+.card{
+  background:#111b33;
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:15px;
+}
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  background:#1d9bf0;
+  color:white;
+  font-size:16px;
+  margin-top:10px;
+}
+.search{
+  background:#0b1220;
+  margin:5px;
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.done{
+  background:#00c853;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<h2>🔥 Bing Rewards Pro</h2>
+<p id="resetInfo"></p>
+
+<div class="card">
+<button onclick="generate()">📅 Generate Today's 30 Searches</button>
+<div id="list"></div>
+</div>
+
+<div class="card">
+<button onclick="startTimer()">⏰ Start Safe Timer (20 sec)</button>
+<p id="timer"></p>
+</div>
+
+</div>
+
+<script>
+const keywords = [
+"India news","Weather today","Cricket score","Gold price","iPhone","AI tools",
+"Bollywood","Netflix","Health tips","Travel India","Shopping online","Amazon deals",
+"Mobile price","Laptop","Tech news","YouTube","Instagram","Facebook","Twitter",
+"World news","Breaking news","Motivation","Food recipes","Fitness","Yoga","Meditation",
+"Stock market","Bitcoin","IPL","Live score","Best apps"
+];
+
+let today = new Date().toDateString();
+if(localStorage.getItem("date") !== today){
+  localStorage.clear();
+  localStorage.setItem("date",today);
+}
+
+document.getElementById("resetInfo").innerText = "Today's date: " + today;
+
+function generate(){
+  let out="";
+  for(let i=0;i<30;i++){
+    let q = keywords[Math.floor(Math.random()*keywords.length)];
+    out += `<div class="search" onclick="openSearch(this,'${q}')">${i+1}. ${q}</div>`;
+  }
+  document.getElementById("list").innerHTML = out;
+}
+
+function openSearch(el,q){
+  window.open("https://www.bing.com/search?q="+encodeURIComponent(q),"_blank");
+  el.classList.add("done");
+}
+
+let time=20;
+function startTimer(){
+  time=20;
+  let t = setInterval(()=>{
+    document.getElementById("timer").innerText = "Next search in: "+time+" sec";
+    time--;
+    if(time<0) clearInterval(t);
+  },1000);
+}
+</script>
+
+</body>
+</html>
